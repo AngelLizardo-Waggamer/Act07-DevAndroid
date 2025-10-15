@@ -3,9 +3,11 @@ package aahl.appmispeliculas;
 import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.EditText;
+import android.widget.Space;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -17,6 +19,8 @@ public class AddEditMovieActivity extends AppCompatActivity {
     private EditText editTextNombrePelicula;
     private CheckBox checkBoxVista;
     private Button buttonGuardar;
+    private Button buttonBorrar;
+    private Space spacerBotonesDeAccion;
     private TextView TextViewTitulo;
 
     private int posicionPelicula = -1; // -1 significa que es una película nueva
@@ -30,6 +34,8 @@ public class AddEditMovieActivity extends AppCompatActivity {
         editTextNombrePelicula = findViewById(R.id.editTextNombrePelicula);
         checkBoxVista = findViewById(R.id.checkBoxVista);
         buttonGuardar = findViewById(R.id.buttonGuardar);
+        buttonBorrar = findViewById(R.id.buttonBorrar);
+        spacerBotonesDeAccion = findViewById(R.id.spacerBotonesDeAccion);
 
         // Revisa si la pantalla anterior envió datos para editar
         if (getIntent().hasExtra("pelicula")) {
@@ -40,6 +46,8 @@ public class AddEditMovieActivity extends AppCompatActivity {
             editTextNombrePelicula.setText(pelicula.getNombre());
             checkBoxVista.setChecked(pelicula.peliculaYaFueVista());
             buttonGuardar.setText("Actualizar");
+            spacerBotonesDeAccion.setVisibility(View.VISIBLE);
+            buttonBorrar.setVisibility(View.VISIBLE);
             setTitle("Editar Película");
         } else {
             TextViewTitulo.setText("Agregar Película");
@@ -47,6 +55,7 @@ public class AddEditMovieActivity extends AppCompatActivity {
         }
 
         buttonGuardar.setOnClickListener(v -> guardarPelicula());
+        buttonBorrar.setOnClickListener(v -> borrarPelicula());
     }
 
     private void guardarPelicula() {
@@ -62,6 +71,15 @@ public class AddEditMovieActivity extends AppCompatActivity {
         Intent intentDeResultado = new Intent();
         intentDeResultado.putExtra("pelicula", peliculaGuardada);
         intentDeResultado.putExtra("position", posicionPelicula);
+
+        setResult(Activity.RESULT_OK, intentDeResultado);
+        finish(); // Cierra esta pantalla y regresa a la principal
+    }
+
+    private void borrarPelicula() {
+        Intent intentDeResultado = new Intent();
+        intentDeResultado.putExtra("position", posicionPelicula);
+        intentDeResultado.putExtra("borrar", true);
 
         setResult(Activity.RESULT_OK, intentDeResultado);
         finish(); // Cierra esta pantalla y regresa a la principal

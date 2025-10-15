@@ -44,6 +44,17 @@ public class MainActivity extends AppCompatActivity {
                 result -> {
                     if (result.getResultCode() == Activity.RESULT_OK && result.getData() != null) {
                         Intent data = result.getData();
+
+                        if (data.getBooleanExtra("borrar", false)) {
+                            int positionToDelete = data.getIntExtra("position", -1);
+                            if (positionToDelete != -1) {
+                                listaDePeliculas.remove(positionToDelete);
+                                adapter.notifyDataSetChanged();
+                                Toast.makeText(this, "Película borrada", Toast.LENGTH_SHORT).show();
+                            }
+                            return; // Salir del método si se borró una película
+                        }
+
                         Pelicula pelicula = data.getSerializableExtra("pelicula", Pelicula.class);
                         int position = data.getIntExtra("position", -1);
 
