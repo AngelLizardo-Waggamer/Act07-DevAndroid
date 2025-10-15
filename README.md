@@ -1,0 +1,3 @@
+# Actividad 7 - My Movies
+El objetivo de esta actividad era hacer una implementación básica de un recyclerView, un tipo de vista que nos permite mostrar listas de elementos agregados dinámicamente en Android, que para los propósitos de esta actividad fueron películas.
+La aplicación debía de permitir modificar las películas ya agregadas, así como también agregar nuevas películas a la lista. Adicionalmente, implementé la funcionalidad de eliminar películas de la lista.
